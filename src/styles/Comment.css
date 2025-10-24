@@ -1,0 +1,47 @@
+.comment-window {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 2.5em;
+    background-color: rgba(255, 255, 255, 1);
+    z-index: 10;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 10px;
+    word-wrap: break-word;
+    text-align: left;
+}
+
+.message-send {
+    background-color: #fdf2dd;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+.comment-window > .message-send + .message-send{
+    margin-top: 0.5em;
+}
+
+.message-send > button {
+    height: 2em;
+}
+
+.enter {
+    position: sticky;
+    bottom: 0;
+    z-index: 11;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1em;
+}
+
+.comment-title{
+    margin: 0.5em;
+}
+
+input {
+    width: 80%;
+}

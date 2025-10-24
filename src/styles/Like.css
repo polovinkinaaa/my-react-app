@@ -5,12 +5,11 @@
 .container {
     max-width: 1000px;
     display: grid;
-    grid-template-rows: 100px auto 1fr 1fr auto; ;
-    grid-gap: 1.5em;
-    height: 100vh;
+    grid-template-rows: 100px 100px auto ;
     margin: 0 auto;
     background-color: wheat;
     padding: 0 1.5em;
+    min-height: 100vh;
 }
 
 .page-heading {
@@ -36,12 +35,16 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1.5em 0;
+    padding: 1.5em 0 0 0;
+    position: relative;
 }
 
 .main{
     display: grid;
+    grid-row: 3 / 4;
     grid-template-columns: 1fr 1fr;
+    grid-gap: 1.5em;
+    margin-bottom: 1.5em;
 }
 
 .even {
@@ -56,7 +59,11 @@
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 0 5em;
+    padding: 0 9em;
+}
+
+.message {
+    font-size: 2.5em;
 }
 
 
@@ -67,6 +74,8 @@
     width: 20px;
     position: relative;
     border: 0;
+    margin-right: 2em;
+    margin-left: 1em;
 }
 
 .like-button::before,
@@ -101,6 +110,14 @@
     background: red;
     height: 22px;
     width: 22px;
+}
+
+.comment-button{
+    height: 3em;
+}
+
+.open-button{
+    height: 3em;
 }
 
 

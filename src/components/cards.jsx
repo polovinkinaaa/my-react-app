@@ -32,15 +32,17 @@ export function MyComponent() {
 
     return (
         <div className="main">
-            {data.length > 0 ? (
-                data.map((article, index) => (
-                    <Like key={index} likeId={index} {...article} />
-                ))
-            ) : (
-                <div> Прогрузка карточек... </div>
-            )}
-            <button className="open-button" onClick={openModal}> Создать еще 1 карточку </button>
-            {modalContent}
+                {data.length > 0 ? (
+                    data.map((article, index) => (
+                        <Like key={index} likeId={index} {...article} />
+                    ))
+                ) : (
+                    <div> Прогрузка карточек... </div>
+                )}
+            <div className="create">
+                <button className="open-button" onClick={openModal}> Создать еще 1 карточку </button>
+                {modalContent}
+            </div>
         </div>
     );
 }

@@ -49,15 +49,14 @@ const Like = (props) =>{
 
 
         return (
-            <div>
-                <div className={`${MapId} ${isEven ? 'even' : 'odd'} card`}>
-                    <h2> Участник {props.title}</h2>
-                    <h3> {props.text} </h3>
-                    <div className='result'>
-                        <h4>{props.currentLikes + (liked? 1 : 0)}</h4>
-                        <button className={`like-button ${liked ? 'liked' : ''}`}  onClick={() => pressLike(props.id)}> {} </button>
-                        <h4>{dataComment.length} 💬</h4>
-                    </div>
+            <div className={`${MapId} ${isEven ? 'even' : 'odd'} card`}>
+                <h2> Участник {props.title}</h2>
+                <h3> {props.text} </h3>
+                <div className='result'>
+                    <h4>{props.currentLikes + (liked? 1 : 0)}</h4>
+                    <button className={`like-button ${liked ? 'liked' : ''}`}  onClick={() => pressLike(props.id)}> {} </button>
+                    <h4>{dataComment.length}</h4>
+                    <div className="message">💬</div>
                 </div>
                 <button className= "comment-button" onClick={commentClick}>
                     {CommentName}
