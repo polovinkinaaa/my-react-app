@@ -1,4 +1,4 @@
-.comment-window {
+.commentWindow {
     position: absolute;
     top: 0;
     left: 0;
@@ -13,18 +13,18 @@
     text-align: left;
 }
 
-.message-send {
+.messageSend {
     background-color: #fdf2dd;
     align-items: center;
     display: flex;
     justify-content: space-between;
 }
 
-.comment-window > .message-send + .message-send{
+.commentWindow > .messageSend + .messageSend{
     margin-top: 0.5em;
 }
 
-.message-send > button {
+.messageSend > button {
     height: 2em;
 }
 
@@ -38,7 +38,7 @@
     margin-top: 1em;
 }
 
-.comment-title{
+.commentTitle{
     margin: 0.5em;
 }
 

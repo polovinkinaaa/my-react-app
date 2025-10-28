@@ -1,0 +1,25 @@
+.container {
+    max-width: 1000px;
+    display: grid;
+    grid-template-rows: 100px 100px auto ;
+    margin: 0 auto;
+    background-color: wheat;
+    padding: 0 1.5em;
+    min-height: 100vh;
+}
+
+.pageHeading {
+    grid-row: 1 / 2;
+    background-color: gold;
+    margin: 0;
+    border-radius: 30px;
+    padding-left: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.textHeading {
+    padding-left: 20px;
+    grid-row: 2 / 3;
+    text-indent: 20px;
+}

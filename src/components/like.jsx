@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import '../styles/Like.css'
+import styles from '../styles/Like.module.scss'
 import Comment from "./comments";
 import {getComments} from "../assets/helpers/get-comments-by-article";
+import cn from 'classnames';
 
 const Like = (props) =>{
     {
         const [liked, setLiked] = useState(false);
         const [dataComment, setDataComment] = useState([])
-        const MapId = `like-${props.likeId}`;
         const isEven = props.likeId % 2 === 0;
         const pressLike = () => {
             setLiked(!liked);
@@ -49,16 +49,16 @@ const Like = (props) =>{
 
 
         return (
-            <div className={`${MapId} ${isEven ? 'even' : 'odd'} card`}>
+            <div className={cn(styles.card, isEven ? styles.even : styles.odd)}>
                 <h2> Участник {props.title}</h2>
                 <h3> {props.text} </h3>
-                <div className='result'>
+                <div className={styles.result}>
                     <h4>{props.currentLikes + (liked? 1 : 0)}</h4>
-                    <button className={`like-button ${liked ? 'liked' : ''}`}  onClick={() => pressLike(props.id)}> {} </button>
+                    <button className={cn(styles.likeButton, liked? styles.liked : undefined)} onClick={pressLike}> {} </button>
                     <h4>{dataComment.length}</h4>
-                    <div className="message">💬</div>
+                    <div className={styles.message}>💬</div>
                 </div>
-                <button className= "comment-button" onClick={commentClick}>
+                <button className={styles.commentButton} onClick={commentClick}>
                     {CommentName}
                 </button>
                 {CardComment}

@@ -1,28 +1,29 @@
 import React, { useState } from 'react';
-import '../styles/Comment.css'
+import '../styles/Comment.module.scss'
+import styles from '../styles/Comment.module.scss'
 
 const Comment = ({onAdd, onDelete, comments}) => {
 
     const [text, setText] = useState('');
 
     return (
-        <div className = 'comment-window'>
-            <div className={'comment-title'}> Комментарии: </div>
+        <div className = {styles.commentWindow}>
+            <div className={styles.commentTitle}> Комментарии: </div>
             {comments && comments.length > 0 ? (
                 comments.map((comment, index) => (
-                    <div className='message-send' key={index}>
+                    <div className={styles.messageSend} key={index}>
                         {comment.author}: {comment.text}
-                        <button className="delete-button" onClick={() => onDelete(index)}>🗑️</button>
+                        <button onClick={() => onDelete(index)}>🗑️</button>
                     </div>
                 ))
             ) : (
                 <div>Комментариев пока нет.</div>
             )}
-            <div className = 'enter'>
+            <div className={styles.enter}>
                 <form>
                     <input type="text" placeholder="Оставите комментарий" value={text} onChange={(inf) => setText(inf.target.value)} />
                 </form>
-                <button className="create-button" onClick={() => {onAdd({text}); setText('');}}> Добавить </button>
+                <button onClick={() => {onAdd({text}); setText('');}}> Добавить </button>
             </div>
         </div>
     )

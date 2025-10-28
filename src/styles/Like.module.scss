@@ -1,33 +1,3 @@
-.App {
-    text-align: center;
-}
-
-.container {
-    max-width: 1000px;
-    display: grid;
-    grid-template-rows: 100px 100px auto ;
-    margin: 0 auto;
-    background-color: wheat;
-    padding: 0 1.5em;
-    min-height: 100vh;
-}
-
-.page-heading {
-    grid-row: 1 / 2;
-    background-color: gold;
-    margin: 0;
-    border-radius: 30px;
-    padding-left: 20px;
-    display: flex;
-    align-items: center;
-}
-
-.text-heading{
-    padding-left: 20px;
-    grid-row: 2 / 3;
-    text-indent: 20px;
-}
-
 .card {
     border: 0.5em solid gold;
     background-color: #fdf2dd;
@@ -39,20 +9,12 @@
     position: relative;
 }
 
-.main{
-    display: grid;
-    grid-row: 3 / 4;
-    grid-template-columns: 1fr 1fr;
-    grid-gap: 1.5em;
-    margin-bottom: 1.5em;
-}
-
 .even {
-    grid-column: 1 / 2;  /* Для чётных: like-0, like-2, like-4... */
+    grid-column: 1 / 2;
 }
 
 .odd {
-    grid-column: 2 / 3;  /* Для нечётных: like-1, like-3, like-5... */
+    grid-column: 2 / 3;
 }
 
 .result {
@@ -67,7 +29,7 @@
 }
 
 
-.like-button {
+.likeButton {
     background-color: #f4a59d;
     transform: rotate(-45deg);
     height: 20px;
@@ -78,8 +40,8 @@
     margin-left: 1em;
 }
 
-.like-button::before,
-.like-button::after {
+.likeButton::before,
+.likeButton::after {
     content : '';
     background-color: #f4a59d;
     width: 20px;
@@ -88,12 +50,12 @@
     position: absolute;
 }
 
-.like-button::before {
+.likeButton::before {
     top: -10px;
     left: 0;
 }
 
-.like-button::after {
+.likeButton::after {
     left: 10px;
     top: 0px;
 }
@@ -112,13 +74,10 @@
     width: 22px;
 }
 
-.comment-button{
+.commentButton{
     height: 3em;
 }
 
-.open-button{
-    height: 3em;
-}
 
 
 
