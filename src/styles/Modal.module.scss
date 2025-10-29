@@ -9,29 +9,29 @@
     z-index: 1000;
     justify-content: center;
     align-items: center;
-}
 
-.menu {
-    max-width: 600px;
-    max-height: 400px;
-    background-color: wheat;
-    position: relative;
-    padding: 1em;
-}
+    .menu {
+        max-width: 600px;
+        max-height: 400px;
+        background-color: wheat;
+        position: relative;
+        padding: 1em;
 
-.closeButton{
-    position: absolute;
-    top: 0.5em;
-    right: 0.5em;
-    border-radius: 25%;
-}
+        .closeButton{
+            position: absolute;
+            top: 0.5em;
+            right: 0.5em;
+            border-radius: 25%;
+        }
 
-.createButton{
-    position: absolute;
-    right: 0.5em;
-    bottom: 1em;
-}
+        .input {
+            width: 80%;
+        }
 
-.input {
-    width: 80%;
+        .createButton{
+            position: absolute;
+            right: 0.5em;
+            bottom: 1em;
+        }
+    }
 }

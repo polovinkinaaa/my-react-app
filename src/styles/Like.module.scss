@@ -1,3 +1,11 @@
+.even {
+    grid-column: 1 / 2;
+}
+
+.odd {
+    grid-column: 2 / 3;
+}
+
 .card {
     border: 0.5em solid gold;
     background-color: #fdf2dd;
@@ -7,75 +15,66 @@
     justify-content: space-between;
     padding: 1.5em 0 0 0;
     position: relative;
-}
 
-.even {
-    grid-column: 1 / 2;
-}
+    .result {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 9em;
 
-.odd {
-    grid-column: 2 / 3;
-}
+        .likeButton {
+            background-color: #f4a59d;
+            transform: rotate(-45deg);
+            height: 20px;
+            width: 20px;
+            position: relative;
+            border: 0;
+            margin-right: 2em;
+            margin-left: 1em;
 
-.result {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 0 9em;
-}
+            &::before,
+            &::after {
+                content: '';
+                background-color: #f4a59d;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                position: absolute;
+            }
 
-.message {
-    font-size: 2.5em;
-}
+            &::before {
+                top: -10px;
+                left: 0;
+            }
 
+            &::after {
+                left: 10px;
+                top: 0;
+            }
+        }
 
-.likeButton {
-    background-color: #f4a59d;
-    transform: rotate(-45deg);
-    height: 20px;
-    width: 20px;
-    position: relative;
-    border: 0;
-    margin-right: 2em;
-    margin-left: 1em;
-}
+        .liked {
+            background: red;
+            height: 22px;
+            width: 22px;
 
-.likeButton::before,
-.likeButton::after {
-    content : '';
-    background-color: #f4a59d;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    position: absolute;
-}
+            &::before,
+            &::after {
+                content: ' ';
+                background: red;
+                height: 22px;
+                width: 22px;
+            }
+        }
 
-.likeButton::before {
-    top: -10px;
-    left: 0;
-}
+        .message {
+            font-size: 2.5em;
+        }
+    }
 
-.likeButton::after {
-    left: 10px;
-    top: 0px;
-}
-
-.liked {
-    background: red;
-    height: 22px;
-    width: 22px;
-}
-
-.liked::before,
-.liked::after {
-    content: ' ';
-    background: red;
-    height: 22px;
-    width: 22px;
-}
-
-.commentButton{
-    height: 3em;
+    .comment-button {
+        height: 3em;
+    }
 }
 
 

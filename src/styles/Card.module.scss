@@ -4,8 +4,9 @@
     grid-template-columns: 1fr 1fr;
     grid-gap: 1.5em;
     margin-bottom: 1.5em;
+
+    .openButton {
+        height: 3em;
+    }
 }
 
-.openButton {
-    height: 3em;
-}
