@@ -49,7 +49,7 @@ const Like = (props) =>{
 
 
         return (
-            <div className={cn(styles.card, isEven ? styles.even : styles.odd)}>
+            <div className={cn(styles.card, isEven ? styles.even : styles.odd, liked? styles.liked : undefined)}>
                 <h2> Участник {props.title}</h2>
                 <h3> {props.text} </h3>
                 <div className={styles.result}>

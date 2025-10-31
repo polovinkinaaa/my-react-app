@@ -1,9 +1,9 @@
+$position-absolute: absolute;
+$half-em: 0.5em;
+
 .modalWindow {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background-color: rgba(0, 0, 0, 0.8);
     display: flex;
     z-index: 1000;
@@ -18,9 +18,9 @@
         padding: 1em;
 
         .closeButton{
-            position: absolute;
+            position: $position-absolute;
             top: 0.5em;
-            right: 0.5em;
+            right: $half-em;
             border-radius: 25%;
         }
 
@@ -29,8 +29,8 @@
         }
 
         .createButton{
-            position: absolute;
-            right: 0.5em;
+            position: $position-absolute;
+            right: $half-em;
             bottom: 1em;
         }
     }

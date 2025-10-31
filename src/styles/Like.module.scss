@@ -1,3 +1,24 @@
+$like-color-light: #f4a59d;
+$liked-color: red;
+$like-size: 20px;
+$liked-size: 22px;
+$position-relative: relative;
+
+
+
+@mixin font-settings($size: 16px, $weight: normal, $family: 'Arial, sans-serif', $color: #333) {
+    font-size: $size;
+    font-weight: $weight;
+    font-family: $family;
+    color: $color;
+}
+
+@mixin card-styles($bg: white, $border-radius: 8px, $box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1)) {
+    background: $bg;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+}
+
 .even {
     grid-column: 1 / 2;
 }
@@ -6,15 +27,29 @@
     grid-column: 2 / 3;
 }
 
+@media (max-width: 950px) {
+    .even {
+        grid-column: 1 / 2;
+    }
+
+    .odd {
+        grid-column: 1 / 2;
+    }
+}
+
 .card {
     border: 0.5em solid gold;
-    background-color: #fdf2dd;
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 1.5em 0 0 0;
-    position: relative;
+    position: $position-relative;
+    @include card-styles(#fdf2dd, 8px, 0 2px 4px rgba(0, 0, 0, 0.1));
+
+    &.liked {
+        @include card-styles(#fbdfdc, 16px, 0 4px 8px rgba(0, 0, 0, 0.2));
+    }
 
     .result {
         display: flex;
@@ -23,11 +58,11 @@
         padding: 0 9em;
 
         .likeButton {
-            background-color: #f4a59d;
+            background-color: $like-color-light;
             transform: rotate(-45deg);
-            height: 20px;
-            width: 20px;
-            position: relative;
+            height: $like-size;
+            width: $like-size;
+            position: $position-relative;
             border: 0;
             margin-right: 2em;
             margin-left: 1em;
@@ -35,9 +70,9 @@
             &::before,
             &::after {
                 content: '';
-                background-color: #f4a59d;
-                width: 20px;
-                height: 20px;
+                background-color: $like-color-light;
+                width: $like-size;
+                height: $like-size;
                 border-radius: 50%;
                 position: absolute;
             }
@@ -54,16 +89,16 @@
         }
 
         .liked {
-            background: red;
-            height: 22px;
-            width: 22px;
+            background: $liked-color;
+            height: $liked-size;
+            width: $liked-size;
 
             &::before,
             &::after {
                 content: ' ';
-                background: red;
-                height: 22px;
-                width: 22px;
+                background: $liked-color;
+                height: $liked-size;
+                width: $liked-size;
             }
         }
 
@@ -72,8 +107,9 @@
         }
     }
 
-    .comment-button {
+    .commentButton {
         height: 3em;
+        @include font-settings(16px, bold, 'Georgia, serif', #000)
     }
 }
 

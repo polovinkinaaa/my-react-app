@@ -1,9 +1,12 @@
+$display-flex: flex;
+$items-center: center;
+
 .commentWindow {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    bottom: 2.5em;
+    bottom: 3em;
     background-color: rgba(255, 255, 255, 1);
     z-index: 10;
     max-height: 100%;
@@ -18,8 +21,8 @@
 
     .messageSend {
         background-color: #fdf2dd;
-        align-items: center;
-        display: flex;
+        align-items: $items-center;
+        display: $display-flex;
         justify-content: space-between;
 
         > button {
@@ -35,9 +38,9 @@
         position: sticky;
         bottom: 0;
         z-index: 11;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        display: $display-flex;
+        justify-content: $items-center;
+        align-items: $items-center;
         margin-top: 1em;
     }
 
