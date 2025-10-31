@@ -1,0 +1,51 @@
+$display-flex: flex;
+$items-center: center;
+
+.commentWindow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 3em;
+    background-color: rgba(255, 255, 255, 1);
+    z-index: 10;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 10px;
+    word-wrap: break-word;
+    text-align: left;
+
+    .commentTitle{
+        margin: 0.5em;
+    }
+
+    .messageSend {
+        background-color: #fdf2dd;
+        align-items: $items-center;
+        display: $display-flex;
+        justify-content: space-between;
+
+        > button {
+            height: 2em;
+        }
+    }
+
+    > .message-send + .message-send {
+        margin-top: 0.5em;
+    }
+
+    .enter {
+        position: sticky;
+        bottom: 0;
+        z-index: 11;
+        display: $display-flex;
+        justify-content: $items-center;
+        align-items: $items-center;
+        margin-top: 1em;
+    }
+
+}
+
+input {
+    width: 80%;
+}

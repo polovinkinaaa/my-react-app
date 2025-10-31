@@ -1,0 +1,18 @@
+.main {
+    display: grid;
+    grid-row: 3 / 4;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 1.5em;
+    margin-bottom: 1.5em;
+
+    .openButton {
+        height: 3em;
+    }
+}
+
+@media (max-width: 950px) {
+    .main{
+        grid-template-columns: 1fr;
+    }
+}
+
