@@ -13,7 +13,10 @@ const Comment = ({onAdd, onDelete, comments}) => {
                 comments.map((comment, index) => (
                     <div className={styles.messageSend} key={index}>
                         {comment.author}: {comment.text}
+                        <div className={styles.another}>
+                            {comment.createdTime}
                         <button onClick={() => onDelete(index)}>🗑️</button>
+                        </div>
                     </div>
                 ))
             ) : (
@@ -21,9 +24,9 @@ const Comment = ({onAdd, onDelete, comments}) => {
             )}
             <div className={styles.enter}>
                 <form>
-                    <input type="text" placeholder="Оставите комментарий" value={text} onChange={(inf) => setText(inf.target.value)} />
+                    <input type="text" placeholder="Оставьте комментарий" value={text} onChange={(inf) => setText(inf.target.value)} />
                 </form>
-                <button onClick={() => {onAdd({text}); setText('');}}> Добавить </button>
+                <button onClick={() => {onAdd({text}); setText(''); }}> Добавить </button>
             </div>
         </div>
     )

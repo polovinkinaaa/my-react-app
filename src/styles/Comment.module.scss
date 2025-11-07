@@ -25,9 +25,18 @@ $items-center: center;
         display: $display-flex;
         justify-content: space-between;
 
-        > button {
-            height: 2em;
+        .another{
+            display: $display-flex;
+            font-size: 10px;
+            white-space: nowrap;
+            align-items: center;
+
+            > button {
+                height: 2em;
+                margin-left: 3px;
+            }
         }
+
     }
 
     > .message-send + .message-send {

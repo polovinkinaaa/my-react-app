@@ -20,14 +20,22 @@ const Like = (props) =>{
         };
 
         useEffect(() => {
-            getComments(props.articleId).then(fetchedData => setDataComment(fetchedData))
+            getComments(props.articleId).then(fetchedData => {
+                const commentsWithTime = fetchedData.map(comment => ({
+                    ...comment,
+                    createdTime: new Date().toLocaleString()
+                }));
+                setDataComment(commentsWithTime);
+            })
         }, [])
+
 
 
         const addComment = (newComment) => {
             const articleId = props.articleId;
             const author = "You"
-            const commentToAdd = {author, articleId, ...newComment};
+            const createdTime = new Date().toLocaleString();
+            const commentToAdd = {author, articleId, ...newComment, createdTime};
             setDataComment([...dataComment, commentToAdd]);
         };
 
