@@ -1,5 +1,5 @@
 import React from "react";
-import {MyComponent} from "./components/cards";
+import {MyComponent} from "./components/menu";
 import styles from './App.module.scss'
 
 function App() {

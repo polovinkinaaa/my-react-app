@@ -1,9 +1,9 @@
 import React, { useState, useCallback } from 'react';
-import styles from '../styles/Like.module.scss'
+import styles from '../styles/Card.module.scss'
 import Comment from "./comments";
 import cn from 'classnames';
 
-const Like = (props) =>{
+const Card = (props) =>{
     {
         const [liked, setLiked] = useState(false);
         const [commentCount, setCommentCount] = useState(0);
@@ -31,6 +31,7 @@ const Like = (props) =>{
                     <h4>{commentCount}</h4>
                     <div className={styles.message}>💬</div>
                 </div>
+                <div className={styles.time}> {props.cardTime} </div>
                 <button className={styles.commentButton} onClick={commentClick}>
                     {showComment ? 'Закрыть' : 'Открыть комментарии'}
                 </button>
@@ -44,4 +45,4 @@ const Like = (props) =>{
     }
 }
 
-export default Like;
+export default Card;

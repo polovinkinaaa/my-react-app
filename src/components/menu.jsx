@@ -1,21 +1,29 @@
 import React, {useState, useEffect} from 'react'
 
 import {getArticles} from '../assets/helpers/get-articles'
-import Like from "./like.jsx";
+import Card from "./card.jsx";
 import Modal from "./modal.jsx";
-import styles from "../styles/Card.module.scss"
+import styles from "../styles/Menu.module.scss"
+import {getComments} from "../assets/helpers/get-comments-by-article";
 
 export function MyComponent() {
     const [data, setData] = useState([])
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     useEffect(() => {
-        getArticles().then(fetchedData => setData(fetchedData))
-    }, [])
+        getArticles().then(fetchedData => {
+            const cardWithTime = fetchedData.map(article => ({
+                ...article,
+                cardTime: new Date().toLocaleString()
+            }));
+            setData(cardWithTime);
+        })
+        }, []);
+
 
     const addCard = (newCard) => {
         const articleId = 17;
-        const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0};
+        const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toLocaleString()};
         setData([...data, cardToAdd]);
         setIsModalOpen(false);
     };
@@ -35,7 +43,7 @@ export function MyComponent() {
         <div className={styles.main}>
             {data.length > 0 ? (
                 data.map((article, index) => (
-                    <Like key={index} likeId={index} {...article} />
+                    <Card key={index} likeId={index} {...article}/>
                 ))
             ) : (
                 <div> Прогрузка карточек... </div>
