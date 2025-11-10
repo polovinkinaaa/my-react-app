@@ -1,7 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import styles from '../styles/Like.module.scss'
 import Comment from "./comments";
-import {getComments} from "../assets/helpers/get-comments-by-article";
 import cn from 'classnames';
 
 const Like = (props) =>{

@@ -1,5 +1,8 @@
-$display-flex: flex;
 $items-center: center;
+$like-color-light: #f4a59d;
+$liked-color: red;
+$like-size: 10px;
+$liked-size: 12px;
 
 .commentWindow {
     position: absolute;
@@ -17,19 +20,66 @@ $items-center: center;
 
     .commentTitle{
         margin: 0.5em;
+        display: flex;
+        justify-content: space-between;
     }
 
     .messageSend {
         background-color: #fdf2dd;
         align-items: $items-center;
-        display: $display-flex;
+        display: flex;
         justify-content: space-between;
 
         .another{
-            display: $display-flex;
+            display: flex;
             font-size: 10px;
             white-space: nowrap;
             align-items: center;
+
+            .likeButton {
+                    background-color: $like-color-light;
+                    transform: rotate(-45deg);
+                    height: $like-size;
+                    width: $like-size;
+                    position: relative;
+                    border: 0;
+                    margin-right: 2em;
+                    margin-left: 1em;
+
+                    &::before,
+                    &::after {
+                        content: '';
+                        background-color: $like-color-light;
+                        width: $like-size;
+                        height: $like-size;
+                        border-radius: 50%;
+                        position: absolute;
+                    }
+
+                    &::before {
+                        top: -5px;
+                        left: 0;
+                    }
+
+                    &::after {
+                        left: 5px;
+                        top: 0;
+                    }
+                }
+
+                .liked {
+                    background: $liked-color;
+                    height: $liked-size;
+                    width: $liked-size;
+
+                    &::before,
+                    &::after {
+                        content: ' ';
+                        background: $liked-color;
+                        height: $liked-size;
+                        width: $liked-size;
+                    }
+                }
 
             > button {
                 height: 2em;
@@ -47,7 +97,7 @@ $items-center: center;
         position: sticky;
         bottom: 0;
         z-index: 11;
-        display: $display-flex;
+        display: flex;
         justify-content: $items-center;
         align-items: $items-center;
         margin-top: 1em;
