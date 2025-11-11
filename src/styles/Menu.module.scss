@@ -1,3 +1,16 @@
+.textHeading {
+    padding-left: 20px;
+    padding-right: 20px;
+    grid-row: 2 / 3;
+    text-indent: 20px;
+    display: flex;
+
+    .sortButton {
+        width: min-content;
+        border-radius: 25%;
+    }
+}
+
 .main {
     display: grid;
     grid-row: 3 / 4;
