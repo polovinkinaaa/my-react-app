@@ -20,12 +20,13 @@ export function MyComponent() {
             setData(cardWithTime);
             setLikedStates(new Array(cardWithTime.length).fill(false));
         })
-        }, []);
+    }, []);
 
     useEffect(() => {
         const { sortedCards, sortedLikes } = sortCards(data, likedStates);
         setData(sortedCards);
         setLikedStates(sortedLikes);
+        console.log(sortedCards)
     }, [sortBy, likedStates.filter(Boolean).length])
 
 
@@ -64,21 +65,36 @@ export function MyComponent() {
         }
     }
 
-    const sortCards = (prevComments, prevLikedArray) => {
-        if (prevComments) {
-            let index = prevComments.map((_, i) => i)
+    const sortCards = (prevDate, prevLikedArray) => {
+        if (prevDate) {
+            let index = prevDate.map((_, i) => i)
             if (sortBy === 'date') {
-                index.sort((a, b) => new Date(prevComments[a].cardTime) - new Date(prevComments[b].cardTime));
+                index.sort((a, b) => new Date(prevDate[a].cardTime) - new Date(prevDate[b].cardTime));
             } else {
-                index.sort((a, b) => (prevLikedArray[b] + prevComments[b].currentLikes) - (prevLikedArray[a]+prevComments[a].currentLikes));
+                index.sort((a, b) => (prevLikedArray[b] + prevDate[b].currentLikes) - (prevLikedArray[a]+prevDate[a].currentLikes));
             }
             const sortedLikes = index.map(i => prevLikedArray[i]);
-            const sortedCards = index.map(i => prevComments[i]);
-            console.log(sortedLikes);
+            const sortedCards = index.map(i => prevDate[i]);
             return {sortedCards, sortedLikes};
         } else {
             return {sortedCards: [], sortedLikes: []};
         }
+    };
+
+    const updateText = (index, newText) => {
+        setData(prev => {
+            const newData = [...prev];
+            newData[index].text = newText;
+            return newData;
+        });
+    };
+
+    const updateTitle = (index, newText) => {
+        setData(prev => {
+            const newData = [...prev];
+            newData[index].title = newText;
+            return newData;
+        });
     };
 
     return (
@@ -94,7 +110,11 @@ export function MyComponent() {
             <div className={styles.main}>
                 {data && data.length > 0 ? (
                     data.map((article, index) => (
-                        <Card key={index} likeId={index} {...article} liked={likedStates[index]} onLike={() => changeLike(index)}/>
+                        <Card key={index} likeId={index} {...article} liked={likedStates[index]}
+                              onLike={() => changeLike(index)}
+                              onTextChange={(newText) => updateText(index, newText)}
+                              onTitleChange={(newTitle) => updateTitle(index, newTitle)}
+                        />
                     ))
                 ) : (
                     <div> Прогрузка карточек... </div>

@@ -47,6 +47,15 @@ $position-relative: relative;
     position: $position-relative;
     @include card-styles(#fdf2dd, 8px, 0 2px 4px rgba(0, 0, 0, 0.1));
 
+    .edit {
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 15px;
+
+
+    }
+
     &.liked {
         @include card-styles(#fbdfdc, 16px, 0 4px 8px rgba(0, 0, 0, 0.2));
     }
