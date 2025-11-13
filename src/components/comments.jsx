@@ -15,7 +15,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
         getComments(articleId).then(fetchedData => {
             const commentsWithTime = fetchedData.map(comment => ({
                 ...comment,
-                createdTime: new Date().toLocaleString(),
+                createdTime: new Date().toISOString(),
                 likeComment: false
             }));
             setComments(commentsWithTime);
@@ -34,7 +34,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
     const addComment = () => {
         const articleId = 55;
         const author = "You"
-        const createdTime = new Date().toLocaleString();
+        const createdTime = new Date().toISOString();
         const commentToAdd = {author, articleId, text, createdTime, likeComment: false};
         setComments([...comments, commentToAdd]);
         setLikedComment([...likedComment, false]);
@@ -105,7 +105,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
                         <div className={styles.messageSend} key={index}>
                             {comment.author}: {comment.text}
                             <div className={styles.another}>
-                                {comment.createdTime}
+                                {new Date(comment.createdTime).toLocaleString()}
                                 <button className={cn(styles.likeButton, likedComment[index]? styles.liked : undefined)} onClick={() => pressLikeComment(index)}> {} </button>
                                 <h4>{likedComment[index] ? 1 : 0}</h4>
                             <button onClick={() => deleteComment(index)}>🗑️</button>

@@ -15,7 +15,7 @@ export function MyComponent() {
         getArticles().then(fetchedData => {
             const cardWithTime = fetchedData.map(article => ({
                 ...article,
-                cardTime: new Date().toLocaleString()
+                cardTime: new Date().toISOString()
             }));
             setData(cardWithTime);
             setLikedStates(new Array(cardWithTime.length).fill(false));
@@ -32,7 +32,7 @@ export function MyComponent() {
 
     const addCard = (newCard) => {
         const articleId = 17;
-        const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toLocaleString()};
+        const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
         setData([...data, cardToAdd]);
         setIsModalOpen(false);
         setLikedStates([...likedStates, false]);

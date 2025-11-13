@@ -74,7 +74,7 @@ const Card = (props) =>{
                     <h4>{commentCount}</h4>
                     <div className={styles.message}>💬</div>
                 </div>
-                    <div className={styles.time}> {props.cardTime} </div>
+                    <div className={styles.time}> {new Date(props.cardTime).toLocaleString()} </div>
                 <button className={styles.commentButton} onClick={commentClick}>
                     {showComment ? 'Закрыть' : 'Открыть комментарии'}
                 </button>
