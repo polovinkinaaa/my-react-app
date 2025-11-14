@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect} from 'react';
 import styles from '../styles/Comment.module.scss'
 import cn from "classnames";
 import {getComments} from "../assets/helpers/get-comments-by-article";
@@ -10,6 +10,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
     const [comments, setComments] = useState([]);
     const [sortBy, setSortBy] = useState('date');
     const [sumLikedComment, setSumLikedComment] = useState(0);
+    const [isEditingComment, setIsEditingComment] = useState(null);
 
     useEffect(() => {
         getComments(articleId).then(fetchedData => {
@@ -92,6 +93,20 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
         }
     };
 
+    const saveComment = (e, index) => {
+        const newText = e.target.value.trim();
+        //if (!newText || comments[index].text === newText) return;
+        const newComments = [...comments]
+        newComments[index].text = newText;
+        setComments(newComments);
+        setIsEditingComment(null);
+    };
+
+
+    const startEditComment = (index) => {
+        setIsEditingComment(index);
+    };
+
 
 
     return (
@@ -102,25 +117,55 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
                 </div>
                 {comments && comments.length > 0 ? (
                     comments.map((comment, index) => (
-                        <div className={styles.messageSend} key={index}>
-                            {comment.author}: {comment.text}
-                            <div className={styles.another}>
-                                {new Date(comment.createdTime).toLocaleString()}
-                                <button className={cn(styles.likeButton, likedComment[index]? styles.liked : undefined)} onClick={() => pressLikeComment(index)}> {} </button>
-                                <h4>{likedComment[index] ? 1 : 0}</h4>
-                            <button onClick={() => deleteComment(index)}>🗑️</button>
+                        (isEditingComment == index) ? (
+                            <form>
+                                <input
+                                    type="text"
+                                    defaultValue={comments[index].text}
+                                    onBlur={(e) => saveComment(e, index)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            saveComment(e, index);
+                                        }
+                                    }}
+                                    autoFocus
+                                    onFocus={(e) => {
+                                        const input = e.target;
+                                        input.setSelectionRange(input.value.length, input.value.length);
+                                    }}
+                                />
+                            </form>
+                        ) : (
+                            <div className={styles.messageSend} key={index}>
+                                {comment.author}: {comment.text}
+                                <div className={styles.another}>
+                                    <button className={styles.edit} onClick={() => startEditComment(index)}> ✏️</button>
+                                    {new Date(comment.createdTime).toLocaleString()}
+                                    <button className={cn(styles.likeButton, likedComment[index]? styles.liked : undefined)} onClick={() => pressLikeComment(index)}> {} </button>
+                                    <h4>{likedComment[index] ? 1 : 0}</h4>
+                                    <button onClick={() => deleteComment(index)}>🗑️</button>
+                                </div>
                             </div>
-                        </div>
+                        )
                     ))
                 ) : (
                     <div>Комментариев пока нет.</div>
                 )}
-                <div className={styles.enter}>
-                    <form onSubmit={(e) => { e.preventDefault(); addComment(); }}>
-                        <input type="text" placeholder="Оставьте комментарий" value={text} onChange={(e) => setText(e.target.value)} />
-                    </form>
-                    <button onClick={addComment}>Добавить</button>
-                </div>
+                {isEditingComment == null ?
+                    (
+                        <div className={styles.enter}>
+                            <form>
+                                <input
+                                    type="text"
+                                    placeholder="Оставьте комментарий"
+                                    value={text}
+                                    onChange={(e) => setText(e.target.value)}
+                                />
+                            </form>
+                            <button onClick={addComment}>Добавить</button>
+                        </div>
+                    ) : null
+                }
             </div>
         </div>
     )
