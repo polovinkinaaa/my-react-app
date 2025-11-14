@@ -1,0 +1,37 @@
+$position-absolute: absolute;
+$half-em: 0.5em;
+
+.modalWindow {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+
+    .menu {
+        max-width: 600px;
+        max-height: 400px;
+        background-color: wheat;
+        position: relative;
+        padding: 1em;
+
+        .closeButton{
+            position: $position-absolute;
+            top: 0.5em;
+            right: $half-em;
+            border-radius: 25%;
+        }
+
+        .input {
+            width: 80%;
+        }
+
+        .createButton{
+            position: $position-absolute;
+            right: $half-em;
+            bottom: 1em;
+        }
+    }
+}
