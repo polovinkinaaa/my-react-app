@@ -30,12 +30,12 @@ const Card = (props) =>{
         };
 
         const saveText = (e) => {
-            props.onTextChange(e.target[0].value)
+            props.onTextChange(e.target.value.trim());
             setIsEditing(false);
         };
 
         const saveTitle = (e) => {
-            props.onTitleChange(e.target[0].value)
+            props.onTitleChange(e.target.value.trim());
             setIsEditingTitle(false);
         };
 
@@ -43,10 +43,21 @@ const Card = (props) =>{
         return (
             <div className={cn(styles.card, isEven ? styles.even : styles.odd, props.liked? styles.liked : undefined)}>
                 {isEditingTitle ? (
-                    <form onSubmit={saveTitle}>
+                    <form>
                         <input
                             type="text"
                             defaultValue={props.title}
+                            onBlur={(e) => saveTitle(e)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                    saveTitle(e);
+                                }
+                            }}
+                            autoFocus
+                            onFocus={(e) => {
+                                const input = e.target;
+                                input.setSelectionRange(input.value.length, input.value.length);
+                            }}
                         />
                     </form>
                 ) : (
@@ -56,10 +67,21 @@ const Card = (props) =>{
                     </h2>
                 )}
                 {isEditing ? (
-                    <form onSubmit={saveText}>
+                    <form>
                         <input
                             type="text"
                             defaultValue={props.text}
+                            onBlur={(e) => saveText(e)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                    saveText(e);
+                                }
+                            }}
+                            autoFocus
+                            onFocus={(e) => {
+                                const input = e.target;
+                                input.setSelectionRange(input.value.length, input.value.length);
+                            }}
                         />
                     </form>
                 ) : (
