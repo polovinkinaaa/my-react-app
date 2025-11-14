@@ -10,7 +10,8 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
     const [comments, setComments] = useState([]);
     const [sortBy, setSortBy] = useState('date');
     const [sumLikedComment, setSumLikedComment] = useState(0);
-    const [isEditingComment, setIsEditingComment] = useState(null);
+    const [numberInputOpen, setNumberInputOpen] = useState(null); // номер сообщения которое редачат
+    const [isEditingComment, setIsEditingComment] = useState([]); // отметка редачили ли коммент или нет
 
     useEffect(() => {
         getComments(articleId).then(fetchedData => {
@@ -21,14 +22,16 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
             }));
             setComments(commentsWithTime);
             setLikedComment(new Array(commentsWithTime.length).fill(false));
+            setIsEditingComment(new Array(commentsWithTime.length).fill(false));
             onCommentCountChange(commentsWithTime.length);
         })
     }, [onCommentCountChange])
 
     useEffect(() => {
-        const { sortedComments, sortedLikes } = sortComments(comments, likedComment);
+        const { sortedComments, sortedLikes, sortedState } = sortComments(comments, likedComment, isEditingComment);
         setComments(sortedComments);
         setLikedComment(sortedLikes);
+        setIsEditingComment(sortedState);
     }, [sortBy, sumLikedComment])
 
 
@@ -39,6 +42,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
         const commentToAdd = {author, articleId, text, createdTime, likeComment: false};
         setComments([...comments, commentToAdd]);
         setLikedComment([...likedComment, false]);
+        setIsEditingComment([...isEditingComment, false])
         onCommentCountChange([...comments, commentToAdd].length);
         setText('');
     };
@@ -50,6 +54,9 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
         const updatedLikes = [...likedComment];
         updatedLikes.splice(index, 1);
         setLikedComment(updatedLikes);
+        const updatedState = [...isEditingComment];
+        updatedState.splice(index, 1);
+        setIsEditingComment(updatedState);
         onCommentCountChange(newComments.length);
     };
 
@@ -77,7 +84,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
         }
     }
 
-    const sortComments = (prevComments, prevLikedArray) => {
+    const sortComments = (prevComments, prevLikedArray, prevState) => {
         if (prevComments) {
             let index = prevComments.map((_, i) => i)
             if (sortBy === 'date') {
@@ -87,24 +94,31 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
             }
             const sortedLikes = index.map(i => prevLikedArray[i]);
             const sortedComments = index.map(i => prevComments[i]);
-            return {sortedComments, sortedLikes};
+            const sortedState = index.map(i => prevState[i]);
+            return {sortedComments, sortedLikes, sortedState};
         } else {
-            return {sortedComments: [], sortedLikes: []};
+            return {sortedComments: [], sortedLikes: [], sortedState:[]};
         }
     };
 
     const saveComment = (e, index) => {
         const newText = e.target.value.trim();
-        //if (!newText || comments[index].text === newText) return;
-        const newComments = [...comments]
-        newComments[index].text = newText;
-        setComments(newComments);
-        setIsEditingComment(null);
+        if (comments[index].text != newText) {
+            const newComments = [...comments]
+            newComments[index].text = newText;
+            newComments[index].createdTime = new Date().toISOString();
+            setComments(newComments);
+            const newState = [...isEditingComment]
+            newState[index] = true;
+            setIsEditingComment(newState);
+
+        }
+        setNumberInputOpen(null);
     };
 
 
     const startEditComment = (index) => {
-        setIsEditingComment(index);
+        setNumberInputOpen(index);
     };
 
 
@@ -117,7 +131,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
                 </div>
                 {comments && comments.length > 0 ? (
                     comments.map((comment, index) => (
-                        (isEditingComment == index) ? (
+                        (numberInputOpen == index) ? (
                             <form>
                                 <input
                                     type="text"
@@ -140,6 +154,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
                                 {comment.author}: {comment.text}
                                 <div className={styles.another}>
                                     <button className={styles.edit} onClick={() => startEditComment(index)}> ✏️</button>
+                                    {(isEditingComment[index]) ? ("ред. ") : null}
                                     {new Date(comment.createdTime).toLocaleString()}
                                     <button className={cn(styles.likeButton, likedComment[index]? styles.liked : undefined)} onClick={() => pressLikeComment(index)}> {} </button>
                                     <h4>{likedComment[index] ? 1 : 0}</h4>
@@ -151,7 +166,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
                 ) : (
                     <div>Комментариев пока нет.</div>
                 )}
-                {isEditingComment == null ?
+                {numberInputOpen == null ?
                     (
                         <div className={styles.enter}>
                             <form>
