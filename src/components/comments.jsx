@@ -18,7 +18,6 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
             const commentsWithTime = fetchedData.map(comment => ({
                 ...comment,
                 createdTime: new Date().toISOString(),
-                likeComment: false
             }));
             setComments(commentsWithTime);
             setLikedComment(new Array(commentsWithTime.length).fill(false));
@@ -39,7 +38,7 @@ const Comment = ({articleId, onCommentCountChange, show}) => {
         const articleId = 55;
         const author = "You"
         const createdTime = new Date().toISOString();
-        const commentToAdd = {author, articleId, text, createdTime, likeComment: false};
+        const commentToAdd = {author, articleId, text, createdTime};
         setComments([...comments, commentToAdd]);
         setLikedComment([...likedComment, false]);
         setIsEditingComment([...isEditingComment, false])

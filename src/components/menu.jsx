@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react'
+import { useSelector } from 'react-redux';
 
 import {getArticles} from '../assets/helpers/get-articles'
 import Card from "./card.jsx";
@@ -6,10 +7,9 @@ import Modal from "./modal.jsx";
 import styles from "../styles/Menu.module.scss"
 
 export function MyComponent() {
-    const [data, setData] = useState([])
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [sortBy, setSortBy] = useState('date');
-    const [likedStates, setLikedStates] = useState([]);
+    const { data, likedStates, sortBy, isLoading, error } = useSelector(state => state.cards);
+
 
     useEffect(() => {
         getArticles().then(fetchedData => {
@@ -17,15 +17,15 @@ export function MyComponent() {
                 ...article,
                 cardTime: new Date().toISOString()
             }));
-            setData(cardWithTime);
-            setLikedStates(new Array(cardWithTime.length).fill(false));
+            //setData(cardWithTime);
+            //setLikedStates(new Array(cardWithTime.length).fill(false));
         })
     }, []);
 
     useEffect(() => {
         const { sortedCards, sortedLikes } = sortCards(data, likedStates);
-        setData(sortedCards);
-        setLikedStates(sortedLikes);
+        //setData(sortedCards);
+        //setLikedStates(sortedLikes);
         console.log(sortedCards)
     }, [sortBy, likedStates.filter(Boolean).length])
 
@@ -33,17 +33,17 @@ export function MyComponent() {
     const addCard = (newCard) => {
         const articleId = 17;
         const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
-        setData([...data, cardToAdd]);
+        //setData([...data, cardToAdd]);
         setIsModalOpen(false);
-        setLikedStates([...likedStates, false]);
+        //setLikedStates([...likedStates, false]);
     };
 
     const changeLike = (index) => {
-        setLikedStates(prev => {
+        /*setLikedStates(prev => {
             const newLikes = [...prev];
             newLikes[index] = !(prev[index]);
             return newLikes;
-        });
+        });*/
     };
 
     const openModal = () => setIsModalOpen(true)
@@ -59,9 +59,9 @@ export function MyComponent() {
 
     const changeSort = () => {
         if (sortBy === 'date') {
-            setSortBy('likes');
+            //setSortBy('likes');
         } else {
-            setSortBy('date');
+            //setSortBy('date');
         }
     }
 
@@ -82,19 +82,19 @@ export function MyComponent() {
     };
 
     const updateText = (index, newText) => {
-        setData(prev => {
+        /*setData(prev => {
             const newData = [...prev];
             newData[index].text = newText;
             return newData;
-        });
+        });*/
     };
 
     const updateTitle = (index, newText) => {
-        setData(prev => {
+        /*setData(prev => {
             const newData = [...prev];
             newData[index].title = newText;
             return newData;
-        });
+        });*/
     };
 
     return (
