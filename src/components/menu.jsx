@@ -1,32 +1,25 @@
 import React, {useState, useEffect} from 'react'
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 
 import {getArticles} from '../assets/helpers/get-articles'
 import Card from "./card.jsx";
 import Modal from "./modal.jsx";
 import styles from "../styles/Menu.module.scss"
+import {pressLike, setSortBy, sortCards, fetchCards} from "../store/actions/cardsActions";
 
 export function MyComponent() {
+    const dispatch = useDispatch();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { data, likedStates, sortBy, isLoading, error } = useSelector(state => state.cards);
 
 
     useEffect(() => {
-        getArticles().then(fetchedData => {
-            const cardWithTime = fetchedData.map(article => ({
-                ...article,
-                cardTime: new Date().toISOString()
-            }));
-            //setData(cardWithTime);
-            //setLikedStates(new Array(cardWithTime.length).fill(false));
-        })
-    }, []);
+        dispatch(fetchCards());  // Загрузи данные при монтировании
+    }, [dispatch]);
 
     useEffect(() => {
-        const { sortedCards, sortedLikes } = sortCards(data, likedStates);
-        //setData(sortedCards);
-        //setLikedStates(sortedLikes);
-        console.log(sortedCards)
+        dispatch(sortCards());
+        console.log(data);
     }, [sortBy, likedStates.filter(Boolean).length])
 
 
@@ -39,11 +32,7 @@ export function MyComponent() {
     };
 
     const changeLike = (index) => {
-        /*setLikedStates(prev => {
-            const newLikes = [...prev];
-            newLikes[index] = !(prev[index]);
-            return newLikes;
-        });*/
+        dispatch(pressLike(index));
     };
 
     const openModal = () => setIsModalOpen(true)
@@ -57,29 +46,13 @@ export function MyComponent() {
         modalContent = null;
     }
 
-    const changeSort = () => {
-        if (sortBy === 'date') {
-            //setSortBy('likes');
-        } else {
-            //setSortBy('date');
-        }
-    }
 
-    const sortCards = (prevDate, prevLikedArray) => {
-        if (prevDate) {
-            let index = prevDate.map((_, i) => i)
-            if (sortBy === 'date') {
-                index.sort((a, b) => new Date(prevDate[a].cardTime) - new Date(prevDate[b].cardTime));
-            } else {
-                index.sort((a, b) => (prevLikedArray[b] + prevDate[b].currentLikes) - (prevLikedArray[a]+prevDate[a].currentLikes));
-            }
-            const sortedLikes = index.map(i => prevLikedArray[i]);
-            const sortedCards = index.map(i => prevDate[i]);
-            return {sortedCards, sortedLikes};
-        } else {
-            return {sortedCards: [], sortedLikes: []};
-        }
+    const changeSort = () => {
+        const newSort = (sortBy === 'date' ? 'likes' : 'date');
+        dispatch(setSortBy(newSort));
     };
+
+
 
     const updateText = (index, newText) => {
         /*setData(prev => {
