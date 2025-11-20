@@ -1,14 +1,6 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { pressLike, setSortBy, sortCards, fetchCards, addCard, updateCardText, updateCardTitle} from '../actions/cardsActions';
-
-const initialState = {
-    data: [],
-    likedStates: [],
-    sortBy: 'date',
-    editingState: [],
-    isLoading: false,
-    error: null,
-};
+import { initialState } from '../model/cardModel.js'
 
 const cardsReducer = createReducer(initialState, (builder) => {
     builder

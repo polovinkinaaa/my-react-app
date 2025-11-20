@@ -9,7 +9,7 @@ import {pressLike, setSortBy, sortCards, fetchCards, addCard} from "../store/act
 export function MyComponent() {
     const dispatch = useDispatch();
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const { data, likedStates, editingState,sortBy, isLoading, error } = useSelector(state => state.cards);
+    const { data, likedStates, sortBy, isLoading, error } = useSelector(state => state.cards);
 
 
     useEffect(() => {
