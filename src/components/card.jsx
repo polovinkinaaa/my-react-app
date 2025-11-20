@@ -2,14 +2,17 @@ import React, { useState, useCallback } from 'react';
 import styles from '../styles/Card.module.scss'
 import Comment from "./comments";
 import cn from 'classnames';
+import {updateCardText, updateCardTitle} from "../store/actions/cardsActions";
+import {useDispatch, useSelector} from "react-redux";
 
 const Card = (props) =>{
     {
+        const dispatch = useDispatch();
+        const {editingState} = useSelector(state => state.cards);
         const [commentCount, setCommentCount] = useState(0);
         const [showComment, setShowComment] = useState(false);
         const isEven = props.likeId % 2 === 0;
-
-        const [isEditing, setIsEditing] = useState(false);
+        const [isEditingText, setisEditingText] = useState(false);
         const [isEditingTitle, setIsEditingTitle] = useState(false);
 
 
@@ -22,7 +25,7 @@ const Card = (props) =>{
         }, []);
 
         const startEdit = () => {
-            setIsEditing(true);
+            setisEditingText(true);
         };
 
         const startEditTitle = () => {
@@ -30,12 +33,16 @@ const Card = (props) =>{
         };
 
         const saveText = (e) => {
-            props.onTextChange(e.target.value.trim());
-            setIsEditing(false);
+            if (e.target.value.trim() !== props.text) {
+                dispatch(updateCardText({index: props.likeId, text: e.target.value.trim()}));
+            }
+            setisEditingText(false);
         };
 
         const saveTitle = (e) => {
-            props.onTitleChange(e.target.value.trim());
+            if (e.target.value.trim() !== props.title) {
+                dispatch(updateCardTitle({index: props.likeId, title: e.target.value.trim()}));
+            }
             setIsEditingTitle(false);
         };
 
@@ -66,7 +73,7 @@ const Card = (props) =>{
                         <button className={styles.edit} onClick={startEditTitle}> ✏️</button>
                     </h2>
                 )}
-                {isEditing ? (
+                {isEditingText ? (
                     <form>
                         <input
                             type="text"
@@ -96,7 +103,7 @@ const Card = (props) =>{
                     <h4>{commentCount}</h4>
                     <div className={styles.message}>💬</div>
                 </div>
-                    <div className={styles.time}> {new Date(props.cardTime).toLocaleString()} </div>
+                    <div className={styles.time}> {(editingState[props.likeId]) ? ("ред. ") : null} {new Date(props.cardTime).toLocaleString()} </div>
                 <button className={styles.commentButton} onClick={commentClick}>
                     {showComment ? 'Закрыть' : 'Открыть комментарии'}
                 </button>

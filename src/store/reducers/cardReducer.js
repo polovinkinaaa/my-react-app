@@ -1,10 +1,11 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { pressLike, setSortBy, sortCards, fetchCards, addCard} from '../actions/cardsActions';
+import { pressLike, setSortBy, sortCards, fetchCards, addCard, updateCardText, updateCardTitle} from '../actions/cardsActions';
 
 const initialState = {
     data: [],
     likedStates: [],
     sortBy: 'date',
+    editingState: [],
     isLoading: false,
     error: null,
 };
@@ -19,6 +20,7 @@ const cardsReducer = createReducer(initialState, (builder) => {
             state.isLoading = false;
             state.data = action.payload;
             state.likedStates = new Array(action.payload.length).fill(false);
+            state.editingState =  new Array(action.payload.length).fill(false);
         })
         .addCase(fetchCards.rejected, (state, action) => {
             state.isLoading = false;
@@ -32,7 +34,7 @@ const cardsReducer = createReducer(initialState, (builder) => {
             state.sortBy = action.payload;
         })
         .addCase(sortCards, (state, action) => {
-            const {data, likedStates, sortBy} = state;
+            const {data, likedStates, editingState, sortBy} = state;
             let index = data.map((_, i) => i)
             if (sortBy === 'date') {
                 index.sort((a, b) => new Date(data[a].cardTime) - new Date(data[b].cardTime));
@@ -41,13 +43,26 @@ const cardsReducer = createReducer(initialState, (builder) => {
             }
             state.likedStates = index.map(i => likedStates[i]);
             state.data = index.map(i => data[i]);
+            state.editingState = index.map(i => editingState[i]);
         })
         .addCase(addCard, (state, action) => {
             const newCard = action.payload;
-            const articleId = 17;
-            const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
+            const cardToAdd = {articleId: 17, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
             state.data.push(cardToAdd);
             state.likedStates.push(false);
+            state.editingState.push(false);
+        })
+        .addCase(updateCardText, (state, action) => {
+            const {index, text} = action.payload;
+            state.data[index].text = text;
+            state.data[index].cardTime = new Date().toISOString();
+            state.editingState[index] = true;
+        })
+        .addCase(updateCardTitle, (state, action) => {
+            const {index, title} = action.payload;
+            state.data[index].title = title;
+            state.data[index].cardTime = new Date().toISOString();
+            state.editingState[index] = true;
         })
 });
 

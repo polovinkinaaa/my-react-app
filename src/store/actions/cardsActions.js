@@ -24,3 +24,11 @@ export const setSortBy = createAction('cards/setSortBy', (sortBy) => ({
 }));
 
 export const sortCards = createAction('cards/sortCards');
+
+export const updateCardText = createAction('cards/updateCardText', ({ index, text }) => ({
+    payload: { index, text },
+}));
+
+export const updateCardTitle = createAction('cards/updateCardTitle', ({ index, title }) => ({
+    payload: { index, title },
+}));

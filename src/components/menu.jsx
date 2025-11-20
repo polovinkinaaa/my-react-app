@@ -9,7 +9,7 @@ import {pressLike, setSortBy, sortCards, fetchCards, addCard} from "../store/act
 export function MyComponent() {
     const dispatch = useDispatch();
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const { data, likedStates, sortBy, isLoading, error } = useSelector(state => state.cards);
+    const { data, likedStates, editingState,sortBy, isLoading, error } = useSelector(state => state.cards);
 
 
     useEffect(() => {
@@ -18,8 +18,9 @@ export function MyComponent() {
 
     useEffect(() => {
         dispatch(sortCards());
-        console.log(data);
-    }, [sortBy, likedStates.filter(Boolean).length])
+    }, [sortBy, likedStates.filter(Boolean).length,
+        data.map(card => new Date(card.cardTime)).reduce((a, b) => a + b, 0)
+    ])
 
 
     const addCards = (newCard) => {
@@ -49,23 +50,6 @@ export function MyComponent() {
     };
 
 
-
-    const updateText = (index, newText) => {
-        /*setData(prev => {
-            const newData = [...prev];
-            newData[index].text = newText;
-            return newData;
-        });*/
-    };
-
-    const updateTitle = (index, newText) => {
-        /*setData(prev => {
-            const newData = [...prev];
-            newData[index].title = newText;
-            return newData;
-        });*/
-    };
-
     return (
         <>
             <h3 className={styles.textHeading}>Не забудьте проголосовать за понравившийся вариант, а можно даже за несколько.
@@ -81,8 +65,6 @@ export function MyComponent() {
                     data.map((article, index) => (
                         <Card key={index} likeId={index} {...article} liked={likedStates[index]}
                               onLike={() => changeLike(index)}
-                              onTextChange={(newText) => updateText(index, newText)}
-                              onTitleChange={(newTitle) => updateTitle(index, newTitle)}
                         />
                     ))
                 ) : (
