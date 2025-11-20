@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { pressLike, setSortBy, sortCards, fetchCards} from '../actions/cardsActions';
+import { pressLike, setSortBy, sortCards, fetchCards, addCard} from '../actions/cardsActions';
 
 const initialState = {
     data: [],
@@ -41,6 +41,13 @@ const cardsReducer = createReducer(initialState, (builder) => {
             }
             state.likedStates = index.map(i => likedStates[i]);
             state.data = index.map(i => data[i]);
+        })
+        .addCase(addCard, (state, action) => {
+            const newCard = action.payload;
+            const articleId = 17;
+            const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
+            state.data.push(cardToAdd);
+            state.likedStates.push(false);
         })
 });
 

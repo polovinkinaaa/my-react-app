@@ -1,11 +1,10 @@
 import React, {useState, useEffect} from 'react'
 import { useSelector, useDispatch } from 'react-redux';
 
-import {getArticles} from '../assets/helpers/get-articles'
 import Card from "./card.jsx";
 import Modal from "./modal.jsx";
 import styles from "../styles/Menu.module.scss"
-import {pressLike, setSortBy, sortCards, fetchCards} from "../store/actions/cardsActions";
+import {pressLike, setSortBy, sortCards, fetchCards, addCard} from "../store/actions/cardsActions";
 
 export function MyComponent() {
     const dispatch = useDispatch();
@@ -14,7 +13,7 @@ export function MyComponent() {
 
 
     useEffect(() => {
-        dispatch(fetchCards());  // Загрузи данные при монтировании
+        dispatch(fetchCards());
     }, [dispatch]);
 
     useEffect(() => {
@@ -23,12 +22,9 @@ export function MyComponent() {
     }, [sortBy, likedStates.filter(Boolean).length])
 
 
-    const addCard = (newCard) => {
-        const articleId = 17;
-        const cardToAdd = {articleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
-        //setData([...data, cardToAdd]);
+    const addCards = (newCard) => {
+        dispatch(addCard(newCard));
         setIsModalOpen(false);
-        //setLikedStates([...likedStates, false]);
     };
 
     const changeLike = (index) => {
@@ -41,7 +37,7 @@ export function MyComponent() {
 
     let modalContent;
     if (isModalOpen) {
-        modalContent = <Modal onClose={closeModal} onAdd={addCard} />;
+        modalContent = <Modal onClose={closeModal} onAdd={addCards} />;
     } else {
         modalContent = null;
     }

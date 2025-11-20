@@ -11,6 +11,9 @@ export const fetchCards = createAsyncThunk('cards/fetchCards', async () => {
     return cardWithTime;
 });
 
+export const addCard = createAction('cards/addCard', (newCard) => ({
+    payload: newCard,
+}));
 
 export const pressLike = createAction('cards/pressLike', (index) => ({
     payload: index,
