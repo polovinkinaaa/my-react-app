@@ -1,6 +1,12 @@
 import { createReducer } from '@reduxjs/toolkit';
-import {fetchComments, addComment, deleteComment} from "../actions/commentActions";
-import comments from "../../components/comments";
+import {
+    fetchComments,
+    addComment,
+    deleteComment,
+    pressLikeComment,
+    sortComments,
+    changeSort
+} from "../actions/commentActions";
 
 const commentsReducer = createReducer({}, (builder) => {
     builder
@@ -37,8 +43,36 @@ const commentsReducer = createReducer({}, (builder) => {
             state[commentId].comments.splice(index, 1);
             state[commentId].likedComment.splice(index, 1);
             state[commentId].editingComment.splice(index, 1);
-            /*
-            onCommentCountChange(newComments.length);*/
+        })
+        .addCase(pressLikeComment, (state, action) => {
+            const {commentId, index} = action.payload;
+            state[commentId].likedComment[index] = !state[commentId].likedComment[index];
+        })
+        .addCase(sortComments, (state, action) => {
+            const commentId = action.payload;
+            if (!state[commentId]) {
+                state[commentId] = {
+                    comments: [],
+                    likedComment: [],
+                    sortBy: 'date',
+                    editingComment: [],
+                };
+            }
+            const {comments, likedComment, sortBy, editingComment} = state[commentId];
+            let index = comments.map((_, i) => i)
+            if (sortBy === 'date') {
+                index.sort((a, b) => new Date(comments[a].createdTime) - new Date(comments[b].createdTime));
+            } else {
+                index.sort((a, b) => ((likedComment[b] ? 1 : 0)) - (likedComment[a] ? 1 : 0));
+            }
+            console.log(state[commentId])
+            state[commentId].likedComment = index.map(i => likedComment[i]);
+            state[commentId].comments = index.map(i => comments[i]);
+            state[commentId].editingComment = index.map(i => editingComment[i]);
+        })
+        .addCase(changeSort, (state, action) => {
+            const {commentId, sortBy} = action.payload;
+            state[commentId].sortBy = sortBy
         })
 });
 

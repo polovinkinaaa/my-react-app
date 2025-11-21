@@ -20,3 +20,14 @@ export const deleteComment = createAction('commentR/deleteComment', ({commentId,
 }));
 
 
+export const pressLikeComment = createAction('commentR/pressLikeComment', ({commentId, index}) => ({
+    payload: {commentId, index},
+}));
+
+export const sortComments = createAction('commentR/sortComments', (commentId) => ({
+    payload: commentId,
+}));
+
+export const changeSort = createAction('commentR/changeSort', ({commentId, sortBy}) => ({
+    payload: {commentId, sortBy},
+}));

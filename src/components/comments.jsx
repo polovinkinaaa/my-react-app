@@ -2,7 +2,14 @@ import React, { useState, useEffect} from 'react';
 import styles from '../styles/Comment.module.scss'
 import cn from "classnames";
 import {useDispatch, useSelector} from "react-redux";
-import {fetchComments, addComment, deleteComment} from "../store/actions/commentActions";
+import {
+    fetchComments,
+    addComment,
+    deleteComment,
+    pressLikeComment,
+    sortComments,
+    changeSort,
+} from "../store/actions/commentActions";
 
 
 const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
@@ -17,25 +24,21 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
     };
     const { comments, likedComment, sortBy, editingComment } = commentState;
     const [text, setText] = useState('');
-    const [sumLikedComment, setSumLikedComment] = useState(0);
     const [numberInputOpen, setNumberInputOpen] = useState(null); // номер сообщения которое редачат
 
     useEffect(() => {
         dispatch(fetchComments({articleId, commentId}));
         onCommentCountChange(comments.length);
-    }, []) //onCommentCountChange
+    }, [onCommentCountChange])
 
-    //useEffect(() => {
-        //const { sortedComments, sortedLikes, sortedState } = sortComments(comments, likedComment, isEditingComment);
-        //setComments(sortedComments);
-        //setLikedComment(sortedLikes);
-        //setIsEditingComment(sortedState);
-    //}, [sortBy, sumLikedComment])
+    useEffect(() => {
+        dispatch(sortComments(commentId));
+    }, [sortBy, likedComment.filter(Boolean).length])
 
 
     const onAddComment = () => {
         dispatch(addComment({commentId, text}));
-        onCommentCountChange(comments.length + 1);
+        onCommentCountChange(comments.length);
         setText('');
     };
 
@@ -44,47 +47,18 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
         onCommentCountChange(comments.length);
     };
 
-    const pressLikeComment = (index) => {
-        /*setLikedComment(prev => {
-            const newLikes = [...prev];
-            newLikes[index] = !(prev[index]);
-            setSumLikedComment(prevVal => {
-                if (newLikes[index])  {
-                    return prevVal + 1
-                } else {
-                    return prevVal - 1
-                }
-            })
-            return newLikes;
-        });*/
+    const changeComment = (index) => {
+        dispatch(pressLikeComment({commentId, index}));
     };
 
 
-    const changeSort = () => {
-        /*
+    const onchangeSort = () => {
         if (sortBy === 'date') {
-            setSortBy('likes');
+            dispatch(changeSort({commentId, sortBy: 'likes'}));
         } else {
-            setSortBy('date');
-        }*/
-    }
-
-    const sortComments = (prevComments, prevLikedArray, prevState) => {
-        if (prevComments) {
-            let index = prevComments.map((_, i) => i)
-            if (sortBy === 'date') {
-                index.sort((a, b) => new Date(prevComments[a].createdTime) - new Date(prevComments[b].createdTime));
-            } else {
-                index.sort((a, b) => prevLikedArray[b] - prevLikedArray[a]);
-            }
-            const sortedLikes = index.map(i => prevLikedArray[i]);
-            const sortedComments = index.map(i => prevComments[i]);
-            const sortedState = index.map(i => prevState[i]);
-            return {sortedComments, sortedLikes, sortedState};
-        } else {
-            return {sortedComments: [], sortedLikes: [], sortedState:[]};
+            dispatch(changeSort({commentId, sortBy: 'date'}));
         }
-    };
+    }
 
     const saveComment = (e, index) => {
         const newText = e.target.value.trim();
@@ -111,7 +85,7 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
         <div style={{ display: show ? 'block' : 'none' }}>
             <div className = {styles.commentWindow}>
                 <div className={styles.commentTitle}> Комментарии:
-                    <button onClick={changeSort}> Сортировка: {sortBy === 'date' ? 'по дате ↓' : 'по лайкам ↑'} </button>
+                    <button onClick={onchangeSort}> Сортировка: {sortBy === 'date' ? 'по дате ↓' : 'по лайкам ↑'} </button>
                 </div>
                 {comments && comments.length > 0 ? (
                     comments.map((comment, index) => (
@@ -140,7 +114,7 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
                                     <button className={styles.edit} onClick={() => startEditComment(index)}> ✏️</button>
                                     {(editingComment[index]) ? ("ред. ") : null}
                                     {new Date(comment.createdTime).toLocaleString()}
-                                    <button className={cn(styles.likeButton, likedComment[index]? styles.liked : undefined)} onClick={() => pressLikeComment(index)}> {} </button>
+                                    <button className={cn(styles.likeButton, likedComment[index]? styles.liked : undefined)} onClick={() => changeComment(index)}> {} </button>
                                     <h4>{likedComment[index] ? 1 : 0}</h4>
                                     <button onClick={() => onDeleteComment(index)}>🗑️</button>
                                 </div>
