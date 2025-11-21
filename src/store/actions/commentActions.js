@@ -31,3 +31,7 @@ export const sortComments = createAction('commentR/sortComments', (commentId) =>
 export const changeSort = createAction('commentR/changeSort', ({commentId, sortBy}) => ({
     payload: {commentId, sortBy},
 }));
+
+export const updateComment = createAction('commentR/updateComment', ({commentId, index, newComment}) => ({
+    payload: {commentId, index, newComment},
+}));

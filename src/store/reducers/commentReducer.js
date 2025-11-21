@@ -5,7 +5,7 @@ import {
     deleteComment,
     pressLikeComment,
     sortComments,
-    changeSort
+    changeSort, updateComment
 } from "../actions/commentActions";
 
 const commentsReducer = createReducer({}, (builder) => {
@@ -73,6 +73,12 @@ const commentsReducer = createReducer({}, (builder) => {
         .addCase(changeSort, (state, action) => {
             const {commentId, sortBy} = action.payload;
             state[commentId].sortBy = sortBy
+        })
+        .addCase(updateComment, (state, action) => {
+            const {commentId, index, newComment} = action.payload;
+            state[commentId].comments[index].text = newComment;
+            state[commentId].comments[index].createdTime = new Date().toISOString();
+            state[commentId].editingComment = true;
         })
 });
 

@@ -9,6 +9,7 @@ import {
     pressLikeComment,
     sortComments,
     changeSort,
+    updateComment
 } from "../store/actions/commentActions";
 
 
@@ -62,14 +63,8 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
 
     const saveComment = (e, index) => {
         const newText = e.target.value.trim();
-        if (comments[index].text != newText) {
-            /*const newComments = [...comments]
-            newComments[index].text = newText;
-            newComments[index].createdTime = new Date().toISOString();
-            setComments(newComments);
-            const newState = [...isEditingComment]
-            newState[index] = true;
-            setIsEditingComment(newState);*/
+        if (comments[index].text !== newText) {
+            dispatch(updateComment({commentId, index, newComment:newText}));
         }
         setNumberInputOpen(null);
     };
