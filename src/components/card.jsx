@@ -109,6 +109,7 @@ const Card = (props) =>{
                 </button>
                 <Comment
                     articleId={props.articleId}
+                    commentId={props.likeId}
                     onCommentCountChange={handleCommentCountChange}
                     show={showComment}
                 />
