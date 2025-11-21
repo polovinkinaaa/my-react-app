@@ -2,14 +2,13 @@ import React, { useState, useEffect} from 'react';
 import styles from '../styles/Comment.module.scss'
 import cn from "classnames";
 import {useDispatch, useSelector} from "react-redux";
-import {fetchComments} from "../store/actions/commentActions";
+import {fetchComments, addComment, deleteComment} from "../store/actions/commentActions";
 
 
 const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
 
     const dispatch = useDispatch();
 
-    //const { comments, likedComment, sortBy, editingComment} = useSelector(state => state.commentR[commentId]);
     const commentState = useSelector(state => state.commentR[commentId]) || {
         comments: [],
         likedComment: [],
@@ -23,7 +22,7 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
 
     useEffect(() => {
         dispatch(fetchComments({articleId, commentId}));
-        //onCommentCountChange(comments.length);
+        onCommentCountChange(comments.length);
     }, []) //onCommentCountChange
 
     //useEffect(() => {
@@ -35,22 +34,14 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
 
 
     const onAddComment = () => {
-        //dispatch(addComment(commentId, text));
-        //onCommentCountChange([...comments, comments].length);
+        dispatch(addComment({commentId, text}));
+        onCommentCountChange(comments.length + 1);
         setText('');
     };
 
-    const deleteComment = (index) => {
-        /*const newComments = [...comments];
-        newComments.splice(index, 1);
-        setComments(newComments);
-        const updatedLikes = [...likedComment];
-        updatedLikes.splice(index, 1);
-        setLikedComment(updatedLikes);
-        const updatedState = [...isEditingComment];
-        updatedState.splice(index, 1);
-        setIsEditingComment(updatedState);
-        onCommentCountChange(newComments.length);*/
+    const onDeleteComment = (index) => {
+        dispatch(deleteComment({commentId, index}));
+        onCommentCountChange(comments.length);
     };
 
     const pressLikeComment = (index) => {
@@ -151,7 +142,7 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
                                     {new Date(comment.createdTime).toLocaleString()}
                                     <button className={cn(styles.likeButton, likedComment[index]? styles.liked : undefined)} onClick={() => pressLikeComment(index)}> {} </button>
                                     <h4>{likedComment[index] ? 1 : 0}</h4>
-                                    <button onClick={() => deleteComment(index)}>🗑️</button>
+                                    <button onClick={() => onDeleteComment(index)}>🗑️</button>
                                 </div>
                             </div>
                         )

@@ -2,7 +2,7 @@ import { createAction } from '@reduxjs/toolkit';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { getComments } from '../../assets/helpers/get-comments-by-article.js';
 
-export const fetchComments = createAsyncThunk('comments/fetchComments', async ({articleId, commentId}) => {
+export const fetchComments = createAsyncThunk('commentR/fetchComments', async ({articleId, commentId}) => {
     const fetchedComment = await getComments(articleId);
     const commentsWithTime = fetchedComment.map(comments => ({
         ...comments,
@@ -10,3 +10,13 @@ export const fetchComments = createAsyncThunk('comments/fetchComments', async ({
     }));
     return {commentId, commentsWithTime};
 });
+
+export const addComment = createAction('commentR/addComment', ({commentId, text}) => ({
+    payload: {commentId, text},
+}));
+
+export const deleteComment = createAction('commentR/deleteComment', ({commentId, index}) => ({
+    payload: {commentId, index},
+}));
+
+
