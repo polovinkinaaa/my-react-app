@@ -1,0 +1,31 @@
+.textHeading {
+    padding-left: 20px;
+    padding-right: 20px;
+    grid-row: 2 / 3;
+    text-indent: 20px;
+    display: flex;
+
+    .sortButton {
+        width: min-content;
+        border-radius: 25%;
+    }
+}
+
+.main {
+    display: grid;
+    grid-row: 3 / 4;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 1.5em;
+    margin-bottom: 1.5em;
+
+    .openButton {
+        height: 3em;
+    }
+}
+
+@media (max-width: 950px) {
+    .main{
+        grid-template-columns: 1fr;
+    }
+}
+
