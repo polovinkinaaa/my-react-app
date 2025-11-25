@@ -52,6 +52,7 @@ export function MyComponent() {
 
     return (
         <>
+            <h1 className={styles.pageHeading}> Голосование открыто</h1>
             <h3 className={styles.textHeading}>Не забудьте проголосовать за понравившийся вариант, а можно даже за несколько.
                 Голосование продлится еще пару дней. Торопитесь!
                 {data && data.length > 0 && (

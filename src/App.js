@@ -1,13 +1,19 @@
 import React from "react";
 import {MyComponent} from "./components/menu";
 import styles from './App.module.scss'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './components/homePage.js';
 
 function App() {
     return (
-        <div className={styles.container}>
-            <h1 className={styles.pageHeading}> Голосование открыто</h1>
-            <MyComponent />
-        </div>
+        <BrowserRouter>
+            <div className={styles.container}>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/articles" element={<MyComponent />} />
+            </Routes>
+            </div>
+        </BrowserRouter>
     );
 }
 
