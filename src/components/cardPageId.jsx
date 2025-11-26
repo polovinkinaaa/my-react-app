@@ -20,7 +20,7 @@ export function CardPage() {
         if (data.length === 0) {
             dispatch(fetchCards())
         }
-    }, [data.length]);
+    }, []);
 
 
     const changeLike = (index) => {

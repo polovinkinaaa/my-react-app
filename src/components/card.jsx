@@ -11,20 +11,19 @@ const Card = (props) =>{
         const dispatch = useDispatch();
         const navigate = useNavigate();
         const {editingState, likedStates} = useSelector(state => state.cards);
-        const [commentCount, setCommentCount] = useState(0);
         const [showComment, setShowComment] = useState(false);
         const isEven = props.likeId % 2 === 0;
         const [isEditingText, setisEditingText] = useState(false);
         const [isEditingTitle, setIsEditingTitle] = useState(false);
+        const {comments} = useSelector(state => state.commentR[props.likeId]) || {
+            comments: []
+        };
+        const commentCount = comments ? comments.length : 0;
 
 
         const commentClick = () => {
             setShowComment(!showComment);
         };
-
-        const handleCommentCountChange = useCallback((count) => {
-            setCommentCount(count);
-        }, []);
 
         const startEdit = () => {
             setisEditingText(true);
@@ -121,7 +120,6 @@ const Card = (props) =>{
                 <Comment
                     articleId={props.articleId}
                     commentId={props.likeId}
-                    onCommentCountChange={handleCommentCountChange}
                     show={props.isOnCardPage ? showComment : false}
                 />
             </div>

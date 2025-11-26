@@ -13,7 +13,7 @@ import {
 } from "../store/actions/commentActions";
 
 
-const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
+const Comment = ({articleId, commentId, show}) => {
 
     const dispatch = useDispatch();
 
@@ -27,25 +27,26 @@ const Comment = ({articleId, commentId, onCommentCountChange, show}) => {
     const [text, setText] = useState('');
     const [numberInputOpen, setNumberInputOpen] = useState(null); // номер сообщения которое редачат
 
+
     useEffect(() => {
-        dispatch(fetchComments({articleId, commentId}));
-        onCommentCountChange(comments.length);
-    }, [onCommentCountChange])
+        if (comments.length === 0) {
+            dispatch(fetchComments({ articleId, commentId }));
+        }
+    }, []);
+
 
     useEffect(() => {
         dispatch(sortComments(commentId));
-    }, [sortBy, likedComment.filter(Boolean).length])
+    }, [sortBy, likedComment.filter(Boolean).length, comments.map(comments => new Date(comments.createdTime)).reduce((a, b) => a + b, 0)])
 
 
     const onAddComment = () => {
         dispatch(addComment({commentId, text}));
-        onCommentCountChange(comments.length);
         setText('');
     };
 
     const onDeleteComment = (index) => {
         dispatch(deleteComment({commentId, index}));
-        onCommentCountChange(comments.length);
     };
 
     const changeComment = (index) => {

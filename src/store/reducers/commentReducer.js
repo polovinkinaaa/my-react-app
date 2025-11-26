@@ -65,7 +65,6 @@ const commentsReducer = createReducer({}, (builder) => {
             } else {
                 index.sort((a, b) => ((likedComment[b] ? 1 : 0)) - (likedComment[a] ? 1 : 0));
             }
-            console.log(state[commentId])
             state[commentId].likedComment = index.map(i => likedComment[i]);
             state[commentId].comments = index.map(i => comments[i]);
             state[commentId].editingComment = index.map(i => editingComment[i]);
