@@ -6,15 +6,17 @@ import Modal from "./modal.jsx";
 import styles from "../styles/Menu.module.scss"
 import {pressLike, setSortBy, sortCards, fetchCards, addCard} from "../store/actions/cardsActions";
 
-export function MyComponent() {
+export function Menu() {
     const dispatch = useDispatch();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { data, likedStates, sortBy, isLoading, error } = useSelector(state => state.cards);
 
 
     useEffect(() => {
-        dispatch(fetchCards());
-    }, [dispatch]);
+        if (data.length === 0) {
+            dispatch(fetchCards())
+        }
+    }, [data.length]);
 
     useEffect(() => {
         dispatch(sortCards());
@@ -64,8 +66,9 @@ export function MyComponent() {
             <div className={styles.main}>
                 {data && data.length > 0 ? (
                     data.map((article, index) => (
-                        <Card key={index} likeId={index} {...article} liked={likedStates[index]}
+                        <Card key={index} likeId={index} {...article}
                               onLike={() => changeLike(index)}
+                                  isOnCardPage={false}
                         />
                     ))
                 ) : (

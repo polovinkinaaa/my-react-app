@@ -1,14 +1,16 @@
 import React, { useState, useCallback } from 'react';
 import styles from '../styles/Card.module.scss'
-import Comment from "./comments";
 import cn from 'classnames';
+import Comment from "./comments.jsx"
 import {updateCardText, updateCardTitle} from "../store/actions/cardsActions";
 import {useDispatch, useSelector} from "react-redux";
+import { useNavigate } from 'react-router-dom';
 
 const Card = (props) =>{
     {
         const dispatch = useDispatch();
-        const {editingState} = useSelector(state => state.cards);
+        const navigate = useNavigate();
+        const {editingState, likedStates} = useSelector(state => state.cards);
         const [commentCount, setCommentCount] = useState(0);
         const [showComment, setShowComment] = useState(false);
         const isEven = props.likeId % 2 === 0;
@@ -46,9 +48,12 @@ const Card = (props) =>{
             setIsEditingTitle(false);
         };
 
+        const openCardPage = () => {
+            navigate('/articles/' + props.articleId);
+        };
 
         return (
-            <div className={cn(styles.card, isEven ? styles.even : styles.odd, props.liked? styles.liked : undefined)}>
+            <div className={cn(styles.card, isEven ? styles.even : styles.odd, likedStates[props.likeId] ? styles.liked : undefined)}>
                 {isEditingTitle ? (
                     <form>
                         <input
@@ -98,20 +103,26 @@ const Card = (props) =>{
                     </h3>
                 )}
                 <div className={styles.result}>
-                    <h4>{props.currentLikes + (props.liked? 1 : 0)}</h4>
-                    <button className={cn(styles.likeButton, props.liked? styles.liked : undefined)} onClick={props.onLike}> {} </button>
+                    <h4>{props.currentLikes + (likedStates[props.likeId]? 1 : 0)}</h4>
+                    <button className={cn(styles.likeButton, likedStates[props.likeId]? styles.liked : undefined)} onClick={props.onLike}> {} </button>
                     <h4>{commentCount}</h4>
                     <div className={styles.message}>💬</div>
                 </div>
-                    <div className={styles.time}> {(editingState[props.likeId]) ? ("ред. ") : null} {new Date(props.cardTime).toLocaleString()} </div>
-                <button className={styles.commentButton} onClick={commentClick}>
-                    {showComment ? 'Закрыть' : 'Открыть комментарии'}
-                </button>
+                <div className={styles.time}> {(editingState[props.likeId]) ? ("ред. ") : null} {new Date(props.cardTime).toLocaleString()} </div>
+                {props.isOnCardPage ? (
+                    <button className={styles.commentButton} onClick={commentClick}>
+                        {showComment ? 'Закрыть' : 'Открыть комментарии'}
+                    </button>
+                ) : (
+                    <button className={styles.commentButton} onClick={openCardPage}>
+                        Открыть карточку
+                    </button>
+                )}
                 <Comment
                     articleId={props.articleId}
                     commentId={props.likeId}
                     onCommentCountChange={handleCommentCountChange}
-                    show={showComment}
+                    show={props.isOnCardPage ? showComment : false}
                 />
             </div>
         );
