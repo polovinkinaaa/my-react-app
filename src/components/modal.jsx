@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import '../styles/Modal.module.scss'
 import styles from '../styles/Modal.module.scss'
 
 const Modal = ({onClose, onAdd}) => {
