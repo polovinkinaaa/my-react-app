@@ -5,9 +5,11 @@ import Card from "./card.jsx";
 import Modal from "./modal.jsx";
 import styles from "../styles/Menu.module.scss"
 import {pressLike, setSortBy, sortCards, fetchCards, addCard} from "../store/actions/cardsActions";
+import {useNavigate} from "react-router-dom";
 
 export function Menu() {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { data, likedStates, sortBy, isLoading, error } = useSelector(state => state.cards);
 
@@ -45,16 +47,20 @@ export function Menu() {
         modalContent = null;
     }
 
-
     const changeSort = () => {
         const newSort = (sortBy === 'date' ? 'likes' : 'date');
         dispatch(setSortBy(newSort));
     };
 
+    const returnPage = () => {
+        navigate('/');
+    };
 
     return (
         <>
-            <h1 className={styles.pageHeading}> Голосование открыто</h1>
+            <h1 className={styles.pageHeading}> Голосование открыто
+                <button className={styles.returnButton} onClick={returnPage}>← Вернуться на домашнюю страницу</button>
+            </h1>
             <h3 className={styles.textHeading}>Не забудьте проголосовать за понравившийся вариант, а можно даже за несколько.
                 Голосование продлится еще пару дней. Торопитесь!
                 {data && data.length > 0 && (
@@ -76,6 +82,7 @@ export function Menu() {
                 )}
                     <button className={styles.openButton} onClick={openModal}> Создать еще 1 карточку </button>
                     {modalContent}
+
             </div>
         </>
     );

@@ -6,6 +6,16 @@
     padding-left: 20px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+
+    .returnButton {
+        height: 2em;
+        background: gold;
+        border-radius: 15px;
+        width: max-content;
+        justify-content: right;
+        margin-right: 20px;
+    }
 }
 
 .textHeading {
