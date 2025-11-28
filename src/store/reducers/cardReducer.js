@@ -38,8 +38,12 @@ const cardsReducer = createReducer(initialState, (builder) => {
             state.editingState = index.map(i => editingState[i]);
         })
         .addCase(addCard, (state, action) => {
+            let newArticleId = 1;
+            while (state.data.findIndex(a => a.articleId === newArticleId) !== -1) {
+                newArticleId++;
+            }
             const newCard = action.payload;
-            const cardToAdd = {articleId: 17, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
+            const cardToAdd = {articleId: newArticleId, ...newCard, currentLikes: 0, commentsCount:0, cardTime: new Date().toISOString()};
             state.data.push(cardToAdd);
             state.likedStates.push(false);
             state.editingState.push(false);
