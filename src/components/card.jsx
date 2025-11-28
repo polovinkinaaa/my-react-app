@@ -106,6 +106,7 @@ const Card = (props) =>{
                         <h4>{props.currentLikes + (likedStates[props.likeId]? 1 : 0)}</h4>
                         <button className={cn(styles.likeButton, likedStates[props.likeId]? styles.liked : undefined)} onClick={props.onLike}> {} </button>
                     </div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
                     <div className={styles.string}>
                         <h4>{commentCount}</h4>
                         <div className={styles.message}>💬</div>
