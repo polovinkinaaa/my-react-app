@@ -33,6 +33,14 @@ const Card = (props) =>{
             setIsEditingTitle(true);
         };
 
+        const cutText = (text) => {
+            if (text.length > 100) {
+                return text.substring(0, 100) + '...';
+            } else {
+                return text;
+            }
+        };
+
         const saveText = (e) => {
             if (e.target.value.trim() !== props.text) {
                 dispatch(updateCardText({index: props.likeId, text: e.target.value.trim()}));
@@ -97,7 +105,11 @@ const Card = (props) =>{
                     </form>
                 ) : (
                     <h3>
-                        {props.text}
+                        {props.isOnCardPage ? (
+                            <> {props.text} </>
+                        ) : (
+                            cutText(props.text)
+                        )}
                         <button className={styles.edit} onClick={startEdit}> ✏️</button>
                     </h3>
                 )}
