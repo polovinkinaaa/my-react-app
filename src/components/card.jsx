@@ -102,10 +102,14 @@ const Card = (props) =>{
                     </h3>
                 )}
                 <div className={styles.result}>
-                    <h4>{props.currentLikes + (likedStates[props.likeId]? 1 : 0)}</h4>
-                    <button className={cn(styles.likeButton, likedStates[props.likeId]? styles.liked : undefined)} onClick={props.onLike}> {} </button>
-                    <h4>{commentCount}</h4>
-                    <div className={styles.message}>💬</div>
+                    <div className={styles.string}>
+                        <h4>{props.currentLikes + (likedStates[props.likeId]? 1 : 0)}</h4>
+                        <button className={cn(styles.likeButton, likedStates[props.likeId]? styles.liked : undefined)} onClick={props.onLike}> {} </button>
+                    </div>
+                    <div className={styles.string}>
+                        <h4>{commentCount}</h4>
+                        <div className={styles.message}>💬</div>
+                    </div>
                 </div>
                 <div className={styles.time}> {(editingState[props.likeId]) ? ("ред. ") : null} {new Date(props.cardTime).toLocaleString()} </div>
                 {props.isOnCardPage ? (
