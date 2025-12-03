@@ -22,6 +22,12 @@ export function CardPage() {
         }
     }, []);
 
+    useEffect(() => {
+        const visitTime = new Date().toLocaleString();
+        const logMessage = `👤 Пользователь посетил карточку с ID: ${articleId}, время: ${visitTime}`;
+        console.info(logMessage);
+    }, []);
+
 
     const changeLike = (index) => {
         dispatch(pressLike(index));
