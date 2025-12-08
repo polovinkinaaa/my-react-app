@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useCallback} from 'react'
 import { useSelector, useDispatch } from 'react-redux';
 
 import Card from "./card.jsx";
@@ -13,7 +13,6 @@ export function Menu() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { data, likedStates, sortBy, isLoading, error } = useSelector(state => state.cards);
 
-
     useEffect(() => {
         if (data.length === 0) {
             dispatch(fetchCards())
@@ -26,26 +25,18 @@ export function Menu() {
         data.map(card => new Date(card.cardTime)).reduce((a, b) => a + b, 0)
     ])
 
-
-    const addCards = (newCard) => {
+    const addCards = useCallback((newCard) => {
         dispatch(addCard(newCard));
         setIsModalOpen(false);
-    };
+    }, []);
 
-    const changeLike = (index) => {
-        dispatch(pressLike(index));
-    };
+    const changeLike = useCallback((index) => {
+        dispatch(pressLike(index), []);
+    });
 
     const openModal = () => setIsModalOpen(true)
 
-    const closeModal = () => setIsModalOpen(false);
-
-    let modalContent;
-    if (isModalOpen) {
-        modalContent = <Modal onClose={closeModal} onAdd={addCards} />;
-    } else {
-        modalContent = null;
-    }
+    const closeModal = useCallback(() => setIsModalOpen(false), []);
 
     const changeSort = () => {
         const newSort = (sortBy === 'date' ? 'likes' : 'date');
@@ -80,9 +71,11 @@ export function Menu() {
                 ) : (
                     <div> Прогрузка карточек... </div>
                 )}
-                    <button className={styles.openButton} onClick={openModal}> Создать еще 1 карточку </button>
-                    {modalContent}
-
+                <button className={styles.openButton} onClick={openModal}> Создать еще 1 карточку </button>
+                {isModalOpen ? (
+                        <Modal onClose={closeModal} onAdd={addCards} />
+                    ) : (null)
+                }
             </div>
         </>
     );

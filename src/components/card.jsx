@@ -1,4 +1,4 @@
-import React, { useReducer, useCallback, useState } from 'react';
+import React, { useReducer, useState } from 'react';
 import styles from '../styles/Card.module.scss'
 import cn from 'classnames';
 import Comment from "./comments.jsx"

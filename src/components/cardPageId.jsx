@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, {useEffect, useCallback} from "react";
 import {useNavigate, useParams} from 'react-router-dom';
 import Card from "./card";
 import {useDispatch, useSelector} from "react-redux";
@@ -28,10 +28,9 @@ export function CardPage() {
         console.info(logMessage);
     }, []);
 
-
-    const changeLike = (index) => {
+    const changeLike = useCallback((index) => {
         dispatch(pressLike(index));
-    };
+    }, []);
 
     const openCardMenu = () => {
         navigate('/articles/');
