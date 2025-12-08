@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { useReducer } from 'react';
 import styles from '../styles/Modal.module.scss'
+import inputReducer from "../store/reducers/modalInputField"
 
 const Modal = ({onClose, onAdd}) => {
-    const [title, setTitle] = useState('');
-    const [text, setText] = useState('');
+
+    const [inputState, dispatchInput] = useReducer(inputReducer, {
+        title: '',
+        text: ''
+    });
 
     return (
         <div className ={styles.modalWindow}>
@@ -12,11 +16,15 @@ const Modal = ({onClose, onAdd}) => {
                 <h4> Для участия в голосовании можете предложить свою кандидатуру </h4>
                 <form>
                     <div> Название: </div>
-                    <input className={styles.input} type="text" placeholder="Введите название" onChange={(inf) => setTitle(inf.target.value)} />
+                    <input className={styles.input} type="text" placeholder="Введите название" onChange={(e) => dispatchInput({type: 'SET_TITLE', payload: e.target.value})} />
                     <div> Текст: </div>
-                    <input className={styles.input} type="text" placeholder="Введите текст" onChange={(inf) => setText(inf.target.value)}/>
+                    <input className={styles.input} type="text" placeholder="Введите текст" onChange={(e) => dispatchInput({type: 'SET_TEXT', payload: e.target.value})}/>
                 </form>
-                <button className={styles.createButton} onClick={() => onAdd({ title, text })}> Добавить </button>
+                <button className={styles.createButton} onClick={() => {
+                    onAdd({title: inputState.title, text: inputState.text});
+                    dispatchInput({type: 'RESET'});
+                }}
+                > Добавить </button>
             </div>
         </div>
     )

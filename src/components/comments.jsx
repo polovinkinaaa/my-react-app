@@ -1,7 +1,8 @@
-import React, { useState, useEffect} from 'react';
+import React, {useReducer, useEffect} from 'react';
 import styles from '../styles/Comment.module.scss'
 import cn from "classnames";
 import {useDispatch, useSelector} from "react-redux";
+import inputReducer from "../store/reducers/commentInputField"
 import {
     fetchComments,
     addComment,
@@ -11,7 +12,6 @@ import {
     changeSort,
     updateComment
 } from "../store/actions/commentActions";
-
 
 const Comment = ({articleId, commentId, show}) => {
 
@@ -23,9 +23,14 @@ const Comment = ({articleId, commentId, show}) => {
         sortBy: 'date',
         editingComment: []
     };
+
     const { comments, likedComment, sortBy, editingComment } = commentState;
-    const [text, setText] = useState('');
-    const [numberInputOpen, setNumberInputOpen] = useState(null); // номер сообщения которое редачат
+
+    const [inputState, dispatchInput] = useReducer(inputReducer, {
+        text: '',
+        numberInputOpen: null, // номер сообщения которое редачат
+        editingText: ''
+    });
 
 
     useEffect(() => {
@@ -41,8 +46,8 @@ const Comment = ({articleId, commentId, show}) => {
 
 
     const onAddComment = () => {
-        dispatch(addComment({commentId, text}));
-        setText('');
+        dispatch(addComment({commentId, text: inputState.text}));
+        dispatchInput({type: 'RESET_TEXT'});
     };
 
     const onDeleteComment = (index) => {
@@ -67,15 +72,13 @@ const Comment = ({articleId, commentId, show}) => {
         if (comments[index].text !== newText) {
             dispatch(updateComment({commentId, index, newComment:newText}));
         }
-        setNumberInputOpen(null);
+        dispatchInput({type: 'SAVE_EDIT_COMMENT'});
     };
 
 
     const startEditComment = (index) => {
-        setNumberInputOpen(index);
+        dispatchInput({type: 'START_EDIT_COMMENT', payload: index, currentText: comments[index].text});
     };
-
-
 
     return (
         <div style={{ display: show ? 'block' : 'none' }}>
@@ -85,11 +88,12 @@ const Comment = ({articleId, commentId, show}) => {
                 </div>
                 {comments && comments.length > 0 ? (
                     comments.map((comment, index) => (
-                        (numberInputOpen == index) ? (
+                        (inputState.numberInputOpen == index) ? (
                             <form>
                                 <input
                                     type="text"
-                                    defaultValue={comments[index].text}
+                                    value={inputState.editingText}
+                                    onChange={(e) => dispatchInput({type: 'SET_EDITING_TEXT', payload: e.target.value})}
                                     onBlur={(e) => saveComment(e, index)}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter') {
@@ -120,15 +124,14 @@ const Comment = ({articleId, commentId, show}) => {
                 ) : (
                     <div>Комментариев пока нет.</div>
                 )}
-                {numberInputOpen == null ?
+                {inputState.numberInputOpen == null ?
                     (
                         <div className={styles.enter}>
                             <form>
                                 <input
                                     type="text"
-                                    placeholder="Оставьте комментарий"
-                                    value={text}
-                                    onChange={(e) => setText(e.target.value)}
+                                    value={inputState.text}
+                                    onChange={(e) => dispatchInput({type: 'SET_TEXT', payload: e.target.value})}
                                 />
                             </form>
                             <button onClick={onAddComment}>Добавить</button>

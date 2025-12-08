@@ -1,10 +1,11 @@
-import React, { useState, useCallback } from 'react';
+import React, { useReducer, useCallback, useState } from 'react';
 import styles from '../styles/Card.module.scss'
 import cn from 'classnames';
 import Comment from "./comments.jsx"
 import {updateCardText, updateCardTitle} from "../store/actions/cardsActions";
 import {useDispatch, useSelector} from "react-redux";
 import { useNavigate } from 'react-router-dom';
+import inputReducer from "../store/reducers/cardInputField"
 
 const Card = (props) =>{
     {
@@ -13,24 +14,29 @@ const Card = (props) =>{
         const {editingState, likedStates} = useSelector(state => state.cards);
         const [showComment, setShowComment] = useState(false);
         const isEven = props.likeId % 2 === 0;
-        const [isEditingText, setisEditingText] = useState(false);
-        const [isEditingTitle, setIsEditingTitle] = useState(false);
         const {comments} = useSelector(state => state.commentR[props.likeId]) || {
             comments: []
         };
         const commentCount = comments ? comments.length : 0;
+
+        const [inputState, dispatchInput] = useReducer(inputReducer, {
+            isEditingTitle: false,
+            isEditingText: false,
+            editingTitle: '',
+            editingText: ''
+        });
 
 
         const commentClick = () => {
             setShowComment(!showComment);
         };
 
-        const startEdit = () => {
-            setisEditingText(true);
+        const startEditText = () => {
+            dispatchInput({type: 'START_EDIT_TEXT', payload: props.text});
         };
 
         const startEditTitle = () => {
-            setIsEditingTitle(true);
+            dispatchInput({type: 'START_EDIT_TITLE', payload: props.title});
         };
 
         const cutText = (text) => {
@@ -45,14 +51,14 @@ const Card = (props) =>{
             if (e.target.value.trim() !== props.text) {
                 dispatch(updateCardText({index: props.likeId, text: e.target.value.trim()}));
             }
-            setisEditingText(false);
+            dispatchInput({type: 'SAVE_TEXT'});
         };
 
         const saveTitle = (e) => {
             if (e.target.value.trim() !== props.title) {
                 dispatch(updateCardTitle({index: props.likeId, title: e.target.value.trim()}));
             }
-            setIsEditingTitle(false);
+            dispatchInput({type: 'SAVE_TITLE'});
         };
 
         const openCardPage = () => {
@@ -61,11 +67,12 @@ const Card = (props) =>{
 
         return (
             <div className={cn(styles.card, isEven ? styles.even : styles.odd, likedStates[props.likeId] ? styles.liked : undefined)}>
-                {isEditingTitle ? (
+                {inputState.isEditingTitle ? (
                     <form>
                         <input
                             type="text"
-                            defaultValue={props.title}
+                            value={inputState.editingTitle}
+                            onChange={(e) => dispatchInput({ type: 'SET_EDITING_TITLE', payload: e.target.value})}
                             onBlur={(e) => saveTitle(e)}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter') {
@@ -85,11 +92,12 @@ const Card = (props) =>{
                         <button className={styles.edit} onClick={startEditTitle}> ✏️</button>
                     </h2>
                 )}
-                {isEditingText ? (
+                {inputState.isEditingText ? (
                     <form>
                         <input
                             type="text"
-                            defaultValue={props.text}
+                            value={inputState.editingText}
+                            onChange={(e) => dispatchInput({type: 'SET_EDITING_TEXT', payload: e.target.value})}
                             onBlur={(e) => saveText(e)}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter') {
@@ -110,7 +118,7 @@ const Card = (props) =>{
                         ) : (
                             cutText(props.text)
                         )}
-                        <button className={styles.edit} onClick={startEdit}> ✏️</button>
+                        <button className={styles.edit} onClick={startEditText}> ✏️</button>
                     </h3>
                 )}
                 <div className={styles.result}>
