@@ -1,25 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import {Menu} from "./components/menu.jsx";
+import styles from './App.module.scss'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './components/homePage.jsx';
+import {CardPage} from "./components/cardPageId.jsx";
+import NotFound from "./components/notFound.jsx";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    return (
+        <BrowserRouter>
+            <div className={styles.container}>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/articles" element={<Menu />} />
+                <Route path="/articles/:articleId" element={<CardPage />} />
+                <Route path="*" element={<NotFound />} />
+            </Routes>
+            </div>
+        </BrowserRouter>
+    );
 }
 
 export default App;

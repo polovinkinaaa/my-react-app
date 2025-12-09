@@ -1,0 +1,51 @@
+.pageHeading {
+    grid-row: 1 / 2;
+    background-color: gold;
+    margin: 0;
+    border-radius: 30px;
+    padding-left: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .returnButton {
+        height: 2em;
+        background: gold;
+        border-radius: 15px;
+        width: max-content;
+        justify-content: right;
+        margin-right: 20px;
+    }
+}
+
+.textHeading {
+    padding-left: 20px;
+    padding-right: 20px;
+    grid-row: 2 / 3;
+    text-indent: 20px;
+    display: flex;
+
+    .sortButton {
+        width: min-content;
+        border-radius: 25%;
+    }
+}
+
+.main {
+    display: grid;
+    grid-row: 3 / 4;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 1.5em;
+    margin-bottom: 1.5em;
+
+    .openButton {
+        height: 3em;
+    }
+}
+
+@media (max-width: 950px) {
+    .main{
+        grid-template-columns: 1fr;
+    }
+}
+
